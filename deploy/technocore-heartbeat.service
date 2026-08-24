@@ -1,0 +1,10 @@
+[Unit]
+Description=Technocore signed heartbeat
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/technocore/heartbeat.sh
+# retries with 75s backoffs can legitimately take ~5 minutes
+TimeoutStartSec=600
